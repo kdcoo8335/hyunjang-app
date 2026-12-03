@@ -33,6 +33,7 @@
   .photos { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
   .photos img { width:76px; height:76px; object-fit:cover; border-radius:8px; }
   .photos .x { position:relative; } .photos .x b { position:absolute; top:-6px; right:-6px; background:#000; color:#fff; border-radius:50%; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px; }
+  .frow { margin-top:6px; font-size:14px; word-break:break-all; } .frow button { margin-left:6px; font-size:12px; padding:2px 8px; }
   .add { display:inline-block; margin-top:8px; padding:8px 12px; border:1px dashed var(--sub); border-radius:10px; font-size:14px; color:var(--sub); }
   footer { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); padding:10px 12px calc(10px + env(safe-area-inset-bottom)); display:flex; gap:8px; }
   footer button { flex:1; padding:13px 6px; font-size:15px; border-radius:12px; border:0; background:#e5e7eb; }
@@ -57,6 +58,7 @@
 <div class="toast" id="toast"></div>
 <input type="file" id="cam" accept="image/*" capture="environment" hidden>
 <input type="file" id="gal" accept="image/*" multiple hidden>
+<input type="file" id="att" multiple hidden>
 
 <script>
 // 현장정보.html — 김이사 2026-12-03. 평면도 1장만 줄 때 실장이 도면 그리는 데 필요한 정보 16가지(표준도면/평면도1장_작도필요정보표.md)를
@@ -80,6 +82,20 @@ const ITEMS = [
   { n:16, t:"공사 범위", why:"철거도·평면", f:[["공실 / 리모델링(철거 범위)","text"],["기존 것 재사용","area"]] },
 ];
 const KEY = "현장정보_v1";
+// ── 도면 파일 첨부(12-03 대표 지시): 메일로 받은 건축 캐드·PDF, 손으로 그린 실측도 원본 사진. 큰 파일이라 휴대폰 IndexedDB에 원본 그대로 보관.
+const FILE_ITEMS=[2,3,5];
+let _idb; function fdb(){ return _idb||(_idb=new Promise((ok,no)=>{ const r=indexedDB.open("현장정보_파일",1); r.onupgradeneeded=()=>r.result.createObjectStore("f",{keyPath:"id"}); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); })); }
+async function fPut(rec){ const d=await fdb(); return new Promise((ok,no)=>{ const t=d.transaction("f","readwrite"); t.objectStore("f").put(rec); t.oncomplete=ok; t.onerror=()=>no(t.error); }); }
+async function fDel(id){ const d=await fdb(); return new Promise((ok,no)=>{ const t=d.transaction("f","readwrite"); t.objectStore("f").delete(id); t.oncomplete=ok; t.onerror=()=>no(t.error); }); }
+async function fList(cur,n){ const d=await fdb(); return new Promise(ok=>{ const out=[]; d.transaction("f").objectStore("f").openCursor().onsuccess=e=>{ const c=e.target.result; if(c){ const v=c.value; if(v.site===cur&&(n==null||v.n===n)) out.push(v); c.continue(); } else ok(out.sort((a,b)=>a.t-b.t)); }; }); }
+function sz(b){ return b>=1048576?(b/1048576).toFixed(1)+"MB":Math.max(1,Math.round(b/1024))+"KB"; }
+async function drawFiles(n,box){ const cur=db.cur; const fs=await fList(cur,n); const s=site(); s.fn=s.fn||{}; s.fn[n]=fs.map(f=>f.name); save(); box.innerHTML="";
+  fs.forEach(f=>{ const row=document.createElement("div"); row.className="frow"; row.textContent=`📄 ${f.name} · ${sz(f.size)} `; const x=document.createElement("button"); x.textContent="삭제"; x.onclick=async()=>{ if(!confirm(f.name+" 삭제할까요?")) return; await fDel(f.id); drawFiles(n,box); }; row.appendChild(x); box.appendChild(row); }); }
+function pickFiles(n,box){ const inp=$("#att"); inp.value=""; inp.onchange=async()=>{ const fs=[...inp.files]; if(!fs.length) return; const cur=db.cur;
+  try{ for(const f of fs){ await fPut({id:cur+"|"+n+"|"+Date.now()+"|"+Math.random().toString(36).slice(2,7), site:cur, n, name:f.name, type:f.type||"application/octet-stream", size:f.size, t:Date.now(), blob:f}); } toast(`파일 ${fs.length}개 첨부됨`); }
+  catch(e){ toast("휴대폰 저장 공간이 부족해 첨부하지 못했습니다"); } drawFiles(n,box); };
+  inp.click(); }
+
 let db = JSON.parse(localStorage.getItem(KEY) || '{"cur":null,"sites":{}}');
 const $ = s => document.querySelector(s);
 function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
@@ -116,6 +132,8 @@ function render(){
     const add=document.createElement("span"); add.className="add"; add.textContent="📷 사진 찍기"; add.onclick=()=>pickPhoto(it.n,ph,"#cam"); c.appendChild(add);
     const gal=document.createElement("span"); gal.className="add"; gal.style.marginLeft="8px"; gal.textContent="🖼️ 앨범에서 고르기"; gal.onclick=()=>pickPhoto(it.n,ph,"#gal"); c.appendChild(gal);
     drawPhotos(it.n,ph);
+    if (FILE_ITEMS.includes(it.n)) { const fb=document.createElement("div"); c.appendChild(fb);
+      const at=document.createElement("span"); at.className="add"; at.textContent="📎 도면 파일 첨부(캐드·PDF·손그림 원본)"; at.onclick=()=>pickFiles(it.n,fb); c.appendChild(at); drawFiles(it.n,fb); }
     app.appendChild(c);
   });
   prog();
@@ -138,7 +156,8 @@ function prog(){ const s=site(); const done=ITEMS.filter(it=>s.st[it.n]).length;
 function asText(){
   const s=site(); let o=`[현장 정보] ${s.v["1|현장명"]||"이름 없음"} · 작성 ${new Date().toLocaleString("ko-KR")}\n`;
   ITEMS.forEach(it=>{ o+=`\n${it.n}. ${it.t} — ${s.st[it.n]||"안 적음"}\n`; it.f.forEach(([lab])=>{ const v=s.v[it.n+"|"+lab]; if(v) o+=`  · ${lab}: ${v.replace(/\n/g," / ")}\n`; });
-    const p=(s.ph[it.n]||[]).length; if(p) o+=`  · 사진 ${p}장\n`; });
+    const p=(s.ph[it.n]||[]).length; if(p) o+=`  · 사진 ${p}장\n`; const fl=(s.fn||{})[it.n]||[]; if(fl.length) o+=`  · 첨부 파일: ${fl.join(", ")}
+`; });
   return o;
 }
 function payload(){ const s=site(); return { 앱:"현장정보_v1", 보낸시각:new Date().toISOString(), 현장명:s.v["1|현장명"]||"", 항목:ITEMS.map(it=>({번호:it.n,이름:it.t,상태:s.st[it.n]||"",값:Object.fromEntries(it.f.map(([lab])=>[lab,s.v[it.n+"|"+lab]||""])),사진:s.ph[it.n]||[]})) }; }
@@ -147,9 +166,12 @@ async function send(){
   if (location.protocol.startsWith("http")) {
     try { const r=await fetch("저장"+location.search,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)}); const j=await r.json(); if(j.ok){ toast("PC로 보냄 ✔ "+j.file); return; } } catch(e){}
   }
-  const file=new File([JSON.stringify(p)],fn,{type:"application/json"});
-  if (navigator.canShare && navigator.canShare({files:[file]})) { try { await navigator.share({files:[file],title:fn}); return; } catch(e){ if(e.name==="AbortError") return; } }
-  const a=document.createElement("a"); a.href=URL.createObjectURL(file); a.download=fn; a.click(); toast("파일로 저장했습니다 — OneDrive '현장정보/받은함'에 올려 주세요");
+  let atts=[]; try{ atts=(await fList(db.cur)).map(f=>new File([f.blob],`${f.n}번_${f.name}`,{type:f.type})); }catch(e){}
+  p.첨부파일=atts.map(f=>({이름:f.name,크기:f.size}));
+  const file=new File([JSON.stringify(p)],fn,{type:"application/json"}); const all=[file,...atts];
+  if (navigator.canShare && navigator.canShare({files:all})) { try { await navigator.share({files:all,title:fn}); return; } catch(e){ if(e.name==="AbortError") return; } }
+  for (const f of all){ const a=document.createElement("a"); a.href=URL.createObjectURL(f); a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); await new Promise(r=>setTimeout(r,400)); }
+  toast(`파일 ${all.length}개를 '다운로드'에 저장했습니다 — OneDrive '현장정보/받은함'에 올려 주세요`);
 }
 $("#siteSel").onchange=e=>{ db.cur=e.target.value; save(); render(); };
 $("#btnNew").onclick=()=>{ const n=prompt("새 현장 이름"); if(n!==null) newSite(n.trim()); };
