@@ -67,8 +67,8 @@ const ITEMS = [
   { n:1, t:"현장 기본", must:true, why:"표지·도각 전 장. 없으면 발행 불가", f:[["현장명","text"],["주소","text"],["면적(평 또는 ㎡)","text"],["발행 날짜","date"],["업종(카페·식당·사무실 등)","text"]] },
   { n:2, t:"확정 평면·실 이름", must:true, why:"평면도·도면 목록·마감표", f:[["평면 개정 번호(예: v02)","text"],["실 이름·번호(한 줄에 하나)","area"]] },
   { n:3, t:"실측 치수", why:"먹평면도·평면 치수. 없으면 치수가 전부 '추정'", f:[["기준점(바닥 높이 기준) 위치","text"],["벽 두께(mm)","text"],["기둥 크기·위치","text"],["문·창 크기 메모","area"]] },
-  { n:4, t:"층고·천장고", why:"천장도·입면도·단면", f:[["슬래브 아래 높이(mm)","number"],["보 아래 높이(mm)","number"],["원하는 천장고(mm)","number"]] },
-  { n:5, t:"건축 원도면", why:"평면 바탕(구조·기둥·창호·계단)", f:[["받을 곳(건축주·관리사무소 등)","text"],["메모","area"]] },
+  { n:4, t:"층고·천장고", why:"천장도·입면도·단면", f:[["슬래브 아래 높이(mm)","number"],["보 아래 높이(mm)","number"],["천장 형태","choice",["덴죠(천장 마감)","노출 천장","아직 모름"]],["덴죠일 때 원하는 천장고(mm)","number"],["노출일 때 마감(도장 색·덕트 정리 등)","text"]] },
+  { n:5, t:"건축 원도면", why:"평면 바탕(구조·기둥·창호·계단) — 받은 캐드·PDF는 아래 📎로 바로 첨부", f:[["아직 못 받았으면: 받을 곳(건축주·관리사무소 등)","text"],["메모","area"]] },
   { n:6, t:"디자인 방향", why:"입면·마감·투시", f:[["컨셉 한 줄(예: 따뜻한 우드톤)","text"],["참고 매장·사진 메모","area"]] },
   { n:7, t:"마감재", why:"마감재 일람표·바닥 패턴도·입면", f:[["바닥","text"],["벽","text"],["천장","text"],["품번·색·적용 구역 메모","area"]] },
   { n:8, t:"가구·카운터", why:"평면·부분 입면·상세", f:[["카운터 길이·높이(mm)","text"],["좌석 수·테이블 종류","text"],["제작 가구 메모","area"]] },
@@ -117,8 +117,10 @@ function render(){
   ITEMS.forEach(it=>{
     const c=document.createElement("section"); c.className="card";
     c.innerHTML=`<h2><span class="num">${it.n}</span>${it.t}${it.must?' <span class="must">시작 전 꼭</span>':''}</h2><p class="why">${it.why}</p>`;
-    it.f.forEach(([lab,typ])=>{
+    it.f.forEach(([lab,typ,opts])=>{
       const k=it.n+"|"+lab, l=document.createElement("label"); l.textContent=lab; c.appendChild(l);
+      if(typ==="choice"){ const g=document.createElement("div"); g.className="state"; opts.forEach(x=>{ const b=document.createElement("button"); b.textContent=x; if(s.v[k]===x) b.classList.add("on");
+        b.onclick=()=>{ s.v[k]=s.v[k]===x?"":x; g.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y.textContent===s.v[k])); save(); }; g.appendChild(b); }); c.appendChild(g); return; }
       const el=document.createElement(typ==="area"?"textarea":"input"); if(typ!=="area") el.type=typ==="number"?"number":typ==="date"?"date":"text";
       if(typ==="number") el.inputMode="numeric";
       el.value=s.v[k]||""; el.oninput=()=>{ s.v[k]=el.value; if(!s.st[it.n] && el.value) { s.st[it.n]="확정"; c.querySelector(`[data-s=확정]`).classList.add("on"); } save(); prog(); if(k==="1|현장명") $("#siteSel").selectedOptions[0].textContent=siteName(s); };
