@@ -56,6 +56,7 @@
 </footer>
 <div class="toast" id="toast"></div>
 <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<input type="file" id="gal" accept="image/*" multiple hidden>
 
 <script>
 // 현장정보.html — 김이사 2026-12-03. 평면도 1장만 줄 때 실장이 도면 그리는 데 필요한 정보 16가지(표준도면/평면도1장_작도필요정보표.md)를
@@ -112,7 +113,8 @@ function render(){
       b.onclick=()=>{ s.st[it.n]=s.st[it.n]===x?"":x; st.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y.dataset.s===s.st[it.n])); save(); prog(); }; st.appendChild(b); });
     c.appendChild(st);
     const ph=document.createElement("div"); ph.className="photos"; c.appendChild(ph);
-    const add=document.createElement("span"); add.className="add"; add.textContent="📷 사진 추가"; add.onclick=()=>pickPhoto(it.n,ph); c.appendChild(add);
+    const add=document.createElement("span"); add.className="add"; add.textContent="📷 사진 찍기"; add.onclick=()=>pickPhoto(it.n,ph,"#cam"); c.appendChild(add);
+    const gal=document.createElement("span"); gal.className="add"; gal.style.marginLeft="8px"; gal.textContent="🖼️ 앨범에서 고르기"; gal.onclick=()=>pickPhoto(it.n,ph,"#gal"); c.appendChild(gal);
     drawPhotos(it.n,ph);
     app.appendChild(c);
   });
@@ -122,12 +124,14 @@ function drawPhotos(n,box){
   const s=site(); box.innerHTML=""; (s.ph[n]||[]).forEach((d,i)=>{ const w=document.createElement("span"); w.className="x"; w.innerHTML=`<img src="${d}"><b>×</b>`;
     w.querySelector("b").onclick=()=>{ if(confirm("이 사진을 지울까요?")){ s.ph[n].splice(i,1); save(); drawPhotos(n,box);} }; box.appendChild(w); });
 }
-function pickPhoto(n,box){
-  const inp=$("#cam"); inp.value=""; inp.onchange=()=>{ const f=inp.files[0]; if(!f) return;
-    const img=new Image(), r=new FileReader();
-    r.onload=()=>{ img.onload=()=>{ const M=1280, k=Math.min(1,M/Math.max(img.width,img.height)); const cv=document.createElement("canvas"); cv.width=img.width*k; cv.height=img.height*k;
-      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height); const s=site(); (s.ph[n]=s.ph[n]||[]).push(cv.toDataURL("image/jpeg",0.7)); save(); drawPhotos(n,box); toast("사진 저장됨"); }; img.src=r.result; };
-    r.readAsDataURL(f); };
+function pickPhoto(n,box,src){
+  const inp=$(src||"#cam"); inp.value=""; inp.onchange=()=>{ const fs=[...inp.files]; if(!fs.length) return; let left=fs.length;
+    fs.forEach(f=>{ const img=new Image(), r=new FileReader();
+      r.onload=()=>{ img.onload=()=>{ const M=1280, k=Math.min(1,M/Math.max(img.width,img.height)); const cv=document.createElement("canvas"); cv.width=img.width*k; cv.height=img.height*k;
+        cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height); const s=site(); (s.ph[n]=s.ph[n]||[]).push(cv.toDataURL("image/jpeg",0.7));
+        if(--left===0){ try{ save(); }catch(e){ toast("휴대폰 저장 공간이 부족해 사진을 다 못 넣었습니다"); } drawPhotos(n,box); toast(`사진 ${fs.length}장 저장됨`); } };
+        img.onerror=()=>{ if(--left===0){ save(); drawPhotos(n,box); } toast("열 수 없는 사진 형식이 있습니다"); }; img.src=r.result; };
+      r.readAsDataURL(f); }); };
   inp.click();
 }
 function prog(){ const s=site(); const done=ITEMS.filter(it=>s.st[it.n]).length; $("#prog").style.width=(done/ITEMS.length*100)+"%"; }
