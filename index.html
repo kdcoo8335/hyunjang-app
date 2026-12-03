@@ -33,6 +33,7 @@
   .photos { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
   .photos img { width:76px; height:76px; object-fit:cover; border-radius:8px; }
   .photos .x { position:relative; } .photos .x b { position:absolute; top:-6px; right:-6px; background:#000; color:#fff; border-radius:50%; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px; }
+  .lrow { margin-top:10px; padding-top:8px; border-top:1px solid #e5e7eb; }
   .frow { margin-top:6px; font-size:14px; word-break:break-all; } .frow button { margin-left:6px; font-size:12px; padding:2px 8px; }
   .add { display:inline-block; margin-top:8px; padding:8px 12px; border:1px dashed var(--sub); border-radius:10px; font-size:14px; color:var(--sub); }
   footer { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); padding:10px 12px calc(10px + env(safe-area-inset-bottom)); display:flex; gap:8px; }
@@ -73,7 +74,7 @@ const ITEMS = [
   { n:7, t:"마감재", why:"마감재 일람표·바닥 패턴도·입면 — 공무부장 무드보드가 나온 뒤 확정. 지금은 아는 것만 '가정'으로", f:[["무드보드 상태","choice",["아직 없음","작성 중","완료(확정 가능)"]],["바닥","text"],["벽","text"],["천장","text"],["품번·색·적용 구역 메모","area"]] },
   { n:8, t:"가구·카운터", why:"평면·부분 입면·상세 — 카운터 길이는 평면에서 잡음. 참고 사진은 아래 📷·🖼️·📎로", f:[["카운터 높이","choice",["공통 높이","따로 정함"]],["따로 정할 때 높이(mm)","number"],["좌석 수·테이블 종류","text"],["제작 가구 메모","area"]] },
   { n:9, t:"주방기기(요식업)", why:"주방 평면·설비·전기 — 1차: 평면도에 기기 위치 간략 표시해 📎로 첨부 → 2차: 공무부장이 주방기기 리스트(엑셀) 작성 → 그 뒤 스펙시트", f:[["1차 평면도 간략 표시","choice",["표시해서 첨부함","아직"]],["2차 공무부장 기기 리스트(엑셀)","choice",["아직","작성 중","완료"]],["아는 기기만(한 줄에 하나, 모델은 몰라도 됨)","area"],["업체 연락처는 적지 마세요 — 업체 이름만","text"]] },
-  { n:10, t:"조명", why:"조명기구 목록·천장도", f:[["배치 방향(예: 간접 위주)","text"],["색온도(예: 3000K)","text"],["스위치 구분 메모","area"]] },
+  { n:10, t:"조명", rows:"LT", why:"조명기구 목록·천장도 — 1차: 기구마다 대략 스펙+사진(LT 01~). 배치는 프리스케치를 📎로 첨부", f:[["배치 방향(예: 간접 위주)","text"],["색온도(예: 3000K)","text"],["스위치 구분 메모","area"]] },
   { n:11, t:"전기", why:"전기·전열도", f:[["분전반 위치","text"],["계약 용량(kW)","text"],["콘센트·스위치 높이·위치 메모","area"]] },
   { n:12, t:"설비", why:"설비도·천장도", f:[["급배수 위치","text"],["가스","text"],["배기·덕트 경로·높이","area"]] },
   { n:13, t:"소방", why:"천장도·소방 도면", f:[["감지기·스프링클러 기존 위치","area"],["비상등·피난 표지","text"]] },
@@ -83,7 +84,8 @@ const ITEMS = [
 ];
 const KEY = "현장정보_v1";
 // ── 도면 파일 첨부(12-03 대표 지시): 메일로 받은 건축 캐드·PDF, 손으로 그린 실측도 원본 사진. 큰 파일이라 휴대폰 IndexedDB에 원본 그대로 보관.
-const FILE_ITEMS=[2,3,5,8,9];
+const FILE_ITEMS=[2,3,5,8,9,10];
+const rowId=(it,i)=>`${it.rows} ${String(i+1).padStart(2,"0")}`;
 let _idb; function fdb(){ return _idb||(_idb=new Promise((ok,no)=>{ const r=indexedDB.open("현장정보_파일",1); r.onupgradeneeded=()=>r.result.createObjectStore("f",{keyPath:"id"}); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); })); }
 async function fPut(rec){ const d=await fdb(); return new Promise((ok,no)=>{ const t=d.transaction("f","readwrite"); t.objectStore("f").put(rec); t.oncomplete=ok; t.onerror=()=>no(t.error); }); }
 async function fDel(id){ const d=await fdb(); return new Promise((ok,no)=>{ const t=d.transaction("f","readwrite"); t.objectStore("f").delete(id); t.oncomplete=ok; t.onerror=()=>no(t.error); }); }
@@ -134,6 +136,16 @@ function render(){
     const add=document.createElement("span"); add.className="add"; add.textContent="📷 사진 찍기"; add.onclick=()=>pickPhoto(it.n,ph,"#cam"); c.appendChild(add);
     const gal=document.createElement("span"); gal.className="add"; gal.style.marginLeft="8px"; gal.textContent="🖼️ 앨범에서 고르기"; gal.onclick=()=>pickPhoto(it.n,ph,"#gal"); c.appendChild(gal);
     drawPhotos(it.n,ph);
+    if (it.rows) { s.rows=s.rows||{}; const list=s.rows[it.n]=s.rows[it.n]||[{}]; const rb=document.createElement("div"); c.appendChild(rb);
+      const drawRows=()=>{ rb.innerHTML=""; list.forEach((r,i)=>{ const id=rowId(it,i), key=it.n+"-"+id; const w=document.createElement("div"); w.className="lrow";
+        const l=document.createElement("label"); l.textContent=id; w.appendChild(l);
+        const t=document.createElement("input"); t.type="text"; t.placeholder="대략 스펙(예: 매입 다운라이트 3인치 3000K)"; t.value=r.spec||""; t.oninput=()=>{ r.spec=t.value; save(); }; w.appendChild(t);
+        const pb=document.createElement("div"); pb.className="photos"; w.appendChild(pb);
+        const a1=document.createElement("span"); a1.className="add"; a1.textContent="📷 찍기"; a1.onclick=()=>pickPhoto(key,pb,"#cam"); w.appendChild(a1);
+        const a2=document.createElement("span"); a2.className="add"; a2.style.marginLeft="8px"; a2.textContent="🖼️ 앨범"; a2.onclick=()=>pickPhoto(key,pb,"#gal"); w.appendChild(a2);
+        drawPhotos(key,pb); rb.appendChild(w); });
+        const more=document.createElement("span"); more.className="add"; more.textContent=`＋ ${rowId(it,list.length)} 추가`; more.onclick=()=>{ list.push({}); save(); drawRows(); }; rb.appendChild(more); };
+      drawRows(); }
     if (FILE_ITEMS.includes(it.n)) { const fb=document.createElement("div"); c.appendChild(fb);
       const at=document.createElement("span"); at.className="add"; at.textContent="📎 도면 파일 첨부(캐드·PDF·손그림 원본)"; at.onclick=()=>pickFiles(it.n,fb); c.appendChild(at); drawFiles(it.n,fb); }
     app.appendChild(c);
@@ -159,10 +171,11 @@ function asText(){
   const s=site(); let o=`[현장 정보] ${s.v["1|현장명"]||"이름 없음"} · 작성 ${new Date().toLocaleString("ko-KR")}\n`;
   ITEMS.forEach(it=>{ o+=`\n${it.n}. ${it.t} — ${s.st[it.n]||"안 적음"}\n`; it.f.forEach(([lab])=>{ const v=s.v[it.n+"|"+lab]; if(v) o+=`  · ${lab}: ${v.replace(/\n/g," / ")}\n`; });
     const p=(s.ph[it.n]||[]).length; if(p) o+=`  · 사진 ${p}장\n`; const fl=(s.fn||{})[it.n]||[]; if(fl.length) o+=`  · 첨부 파일: ${fl.join(", ")}
-`; });
+`; if(it.rows) ((s.rows||{})[it.n]||[]).forEach((r,k)=>{ const id=rowId(it,k), pc=(s.ph[it.n+"-"+id]||[]).length; if(r.spec||pc) o+=`  · ${id}: ${r.spec||""}${pc?` (사진 ${pc}장)`:""}
+`; }); });
   return o;
 }
-function payload(){ const s=site(); return { 앱:"현장정보_v1", 보낸시각:new Date().toISOString(), 현장명:s.v["1|현장명"]||"", 항목:ITEMS.map(it=>({번호:it.n,이름:it.t,상태:s.st[it.n]||"",값:Object.fromEntries(it.f.map(([lab])=>[lab,s.v[it.n+"|"+lab]||""])),사진:s.ph[it.n]||[]})) }; }
+function payload(){ const s=site(); return { 앱:"현장정보_v1", 보낸시각:new Date().toISOString(), 현장명:s.v["1|현장명"]||"", 항목:ITEMS.map(it=>({번호:it.n,이름:it.t,상태:s.st[it.n]||"",값:Object.fromEntries(it.f.map(([lab])=>[lab,s.v[it.n+"|"+lab]||""])),사진:s.ph[it.n]||[], ...(it.rows?{목록:((s.rows||{})[it.n]||[]).map((r,i)=>({번호:rowId(it,i),스펙:r.spec||"",사진:s.ph[it.n+"-"+rowId(it,i)]||[]}))}:{})})) }; }
 async function send(){
   const p=payload(), fn=`현장정보_${(p.현장명||"이름없음").replace(/[\\/:*?"<>|\s]/g,"_")}_${new Date().toISOString().slice(0,10)}.json`;
   if (location.protocol.startsWith("http")) {
