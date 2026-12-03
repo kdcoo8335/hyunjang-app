@@ -75,7 +75,7 @@ const ITEMS = [
   { n:8, t:"가구·카운터", why:"평면·부분 입면·상세 — 카운터 길이는 평면에서 잡음. 참고 사진은 아래 📷·🖼️·📎로", f:[["카운터 높이","choice",["공통 높이","따로 정함"]],["따로 정할 때 높이(mm)","number"],["좌석 수·테이블 종류","text"],["제작 가구 메모","area"]] },
   { n:9, t:"주방기기(요식업)", why:"주방 평면·설비·전기 — 1차: 평면도에 기기 위치 간략 표시해 📎로 첨부 → 2차: 공무부장이 주방기기 리스트(엑셀) 작성 → 그 뒤 스펙시트", f:[["1차 평면도 간략 표시","choice",["표시해서 첨부함","아직"]],["2차 공무부장 기기 리스트(엑셀)","choice",["아직","작성 중","완료"]],["아는 기기만(한 줄에 하나, 모델은 몰라도 됨)","area"],["업체 연락처는 적지 마세요 — 업체 이름만","text"]] },
   { n:10, t:"조명", rows:"LT", why:"조명기구 목록·천장도 — 1차: 기구마다 대략 스펙+사진(LT 01~). 배치는 프리스케치를 📎로 첨부", f:[["배치 방향(예: 간접 위주)","text"],["색온도(예: 3000K)","text"],["스위치 구분 메모","area"]] },
-  { n:11, t:"전기", why:"전기·전열도", f:[["분전반 위치","text"],["계약 용량(kW)","text"],["콘센트·스위치 높이·위치 메모","area"]] },
+  { n:11, t:"전기", why:"전기·전열도 — 콘센트·스위치·분전반 위치는 프리스케치로 그려 📷·📎로 첨부", f:[["분전반 위치","choice",["프리스케치에 표시함","아직 모름"]],["계약 용량(kW)","text"],["콘센트·스위치 높이·위치 메모","area"]] },
   { n:12, t:"설비", why:"설비도·천장도", f:[["급배수 위치","text"],["가스","text"],["배기·덕트 경로·높이","area"]] },
   { n:13, t:"소방", why:"천장도·소방 도면", f:[["감지기·스프링클러 기존 위치","area"],["비상등·피난 표지","text"]] },
   { n:14, t:"간판·외부", why:"사인도·외부 입면", f:[["간판·메뉴판 범위","text"],["외부 파사드 포함 여부","text"]] },
@@ -84,7 +84,7 @@ const ITEMS = [
 ];
 const KEY = "현장정보_v1";
 // ── 도면 파일 첨부(12-03 대표 지시): 메일로 받은 건축 캐드·PDF, 손으로 그린 실측도 원본 사진. 큰 파일이라 휴대폰 IndexedDB에 원본 그대로 보관.
-const FILE_ITEMS=[2,3,5,8,9,10];
+const FILE_ITEMS=[2,3,5,8,9,10,11];
 const rowId=(it,i)=>`${it.rows} ${String(i+1).padStart(2,"0")}`;
 let _idb; function fdb(){ return _idb||(_idb=new Promise((ok,no)=>{ const r=indexedDB.open("현장정보_파일",1); r.onupgradeneeded=()=>r.result.createObjectStore("f",{keyPath:"id"}); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); })); }
 async function fPut(rec){ const d=await fdb(); return new Promise((ok,no)=>{ const t=d.transaction("f","readwrite"); t.objectStore("f").put(rec); t.oncomplete=ok; t.onerror=()=>no(t.error); }); }
