@@ -21,32 +21,58 @@
   .card h2 { font-size:16px; margin:0 0 4px; display:flex; gap:8px; align-items:center; }
   .num { background:var(--ink); color:#fff; border-radius:999px; min-width:26px; height:26px; display:inline-flex; align-items:center; justify-content:center; font-size:13px; }
   .must { color:var(--no); font-size:12px; font-weight:600; }
+  .donemark { margin-left:auto; font-size:13px; color:var(--ok); font-weight:600; }
   .why { color:var(--sub); font-size:13px; margin:0 0 10px; }
   label { display:block; font-size:13px; color:var(--sub); margin:10px 0 4px; }
   input[type=text], input[type=number], input[type=date], textarea { width:100%; font-size:16px; padding:10px; border:1px solid var(--line); border-radius:10px; background:#fff; }
   textarea { min-height:70px; resize:vertical; }
+  .unit { display:flex; align-items:center; gap:6px; } .unit span { color:var(--sub); font-size:14px; min-width:42px; }
   .state { display:flex; gap:6px; margin-top:12px; }
   .state button { flex:1; padding:9px 4px; border-radius:10px; border:1px solid var(--line); background:#fff; font-size:14px; }
   .state button.on[data-s=확정] { background:var(--ok); color:#fff; border-color:var(--ok); }
   .state button.on[data-s=가정] { background:var(--wait); color:#fff; border-color:var(--wait); }
   .state button.on[data-s=모름] { background:var(--no); color:#fff; border-color:var(--no); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chips button { padding:9px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:15px; }
+  .chips button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .slot { margin-top:12px; padding-top:10px; border-top:1px solid var(--line); }
+  .slot b.t { font-size:14px; }
   .photos { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-  .photos img { width:76px; height:76px; object-fit:cover; border-radius:8px; }
-  .photos .x { position:relative; } .photos .x b { position:absolute; top:-6px; right:-6px; background:#000; color:#fff; border-radius:50%; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px; }
-  .lrow { margin-top:10px; padding-top:8px; border-top:1px solid #e5e7eb; }
+  .photos .x { position:relative; } .photos img { width:76px; height:76px; object-fit:cover; border-radius:8px; display:block; }
+  .photos .x b { position:absolute; top:-6px; right:-6px; background:#000; color:#fff; border-radius:50%; width:22px; height:22px; text-align:center; line-height:22px; font-size:13px; }
+  .photos .x i { position:absolute; left:2px; bottom:2px; background:rgba(0,0,0,.6); color:#fff; font-style:normal; font-size:11px; padding:1px 4px; border-radius:6px; }
   .frow { margin-top:6px; font-size:14px; word-break:break-all; } .frow button { margin-left:6px; font-size:12px; padding:2px 8px; }
-  .add { display:inline-block; margin-top:8px; padding:8px 12px; border:1px dashed var(--sub); border-radius:10px; font-size:14px; color:var(--sub); }
-  footer { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); padding:10px 12px calc(10px + env(safe-area-inset-bottom)); display:flex; gap:8px; }
+  .add { display:inline-block; margin:8px 6px 0 0; padding:8px 12px; border:1px dashed var(--sub); border-radius:10px; font-size:14px; color:var(--sub); background:transparent; }
+  .add.key { border-style:solid; border-color:var(--key); color:var(--key); }
+  footer { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); padding:10px 12px calc(10px + env(safe-area-inset-bottom)); display:flex; gap:8px; z-index:6; }
   footer button { flex:1; padding:13px 6px; font-size:15px; border-radius:12px; border:0; background:#e5e7eb; }
   footer button.main { background:var(--key); color:#fff; font-weight:600; }
-  .toast { position:fixed; left:50%; bottom:90px; transform:translateX(-50%); background:#111; color:#fff; padding:10px 16px; border-radius:10px; font-size:14px; opacity:0; transition:opacity .3s; pointer-events:none; max-width:90%; }
+  .toast { position:fixed; left:50%; bottom:90px; transform:translateX(-50%); background:#111; color:#fff; padding:10px 16px; border-radius:10px; font-size:14px; opacity:0; transition:opacity .3s; pointer-events:none; max-width:90%; z-index:30; }
   .toast.show { opacity:1; }
-  .saved { font-size:12px; color:#cbd5e1; }
+  /* 던지기(v11, D-096) */
+  .throw { border:2px solid var(--key); }
+  .throw h2 { font-size:18px; }
+  .grab { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  .grab button { padding:16px 6px; font-size:16px; border-radius:12px; border:1px solid var(--line); background:#f8fafc; }
+  .grab button:active { transform:scale(.97); }
+  .grab button.rec { background:var(--no); color:#fff; border-color:var(--no); }
+  .tally { margin-top:10px; font-size:14px; color:var(--sub); }
+  .team { font-size:13px; color:var(--sub); background:#eef2ff; border-radius:10px; padding:10px; margin-top:12px; }
+  .more { width:100%; padding:13px; font-size:15px; border-radius:12px; border:1px dashed var(--sub); background:transparent; color:var(--sub); margin-bottom:12px; }
+  /* 전체 화면 창(스케치·주소검색, v12) */
+  .ov { position:fixed; inset:0; z-index:20; background:#111; display:flex; flex-direction:column; }
+  .ovbar { display:flex; flex-wrap:wrap; gap:6px; padding:8px; background:#1f2a37; }
+  .ovbar button { padding:9px 12px; font-size:14px; border-radius:10px; border:0; background:#374151; color:#fff; }
+  .ovbar button.on { outline:3px solid #fff; }
+  .ovbar button.main { background:var(--key); margin-left:auto; }
+  .ovwrap { flex:1; overflow:auto; display:flex; align-items:flex-start; justify-content:center; }
+  .ovwrap canvas { max-width:100%; touch-action:none; background:#fff; }
+  .ovwhite { flex:1; background:#fff; overflow:auto; }
 </style>
 </head>
 <body>
 <header>
-  <h1>현장 정보</h1>
+  <h1>현장 던지기</h1>
   <select id="siteSel" aria-label="현장 고르기"></select>
 </header>
 <div class="bar"><i id="prog"></i></div>
@@ -62,135 +88,234 @@
 <input type="file" id="att" multiple hidden>
 
 <script>
-// 현장정보.html — 김이사 2026-12-03. 평면도 1장만 줄 때 실장이 도면 그리는 데 필요한 정보 16가지(표준도면/평면도1장_작도필요정보표.md)를
-// 대표가 휴대폰에서 간단히 적는 화면. 적은 것은 휴대폰에 자동 저장되고, '보내기'로 PC(서버.py) 또는 파일 공유로 넘긴다.
-const ITEMS = [
-  { n:1, t:"현장 기본", must:true, why:"표지·도각 전 장. 없으면 발행 불가", f:[["현장명","text"],["주소","text"],["면적(평 또는 ㎡)","text"],["발행 날짜","date"],["업종(카페·식당·사무실 등)","text"]] },
-  { n:2, t:"확정 평면·실 이름", must:true, why:"평면도·도면 목록·마감표", f:[["평면 개정 번호(예: v02)","text"],["실 이름·번호(한 줄에 하나)","area"]] },
-  { n:3, t:"실측 치수", why:"먹평면도·평면 치수. 없으면 치수가 전부 '추정'", f:[["기준점(바닥 높이 기준) 위치","text"],["벽 두께(mm)","text"],["기둥 크기·위치","text"],["문·창 크기 메모","area"]] },
-  { n:4, t:"층고·천장고", why:"천장도·입면도·단면", f:[["슬래브 아래 높이(mm)","number"],["보 아래 높이(mm)","number"],["천장 형태","choice",["덴죠(천장 마감)","노출 천장","아직 모름"]],["덴죠일 때 원하는 천장고(mm)","number"],["노출일 때 마감(도장 색·덕트 정리 등)","text"]] },
-  { n:5, t:"건축 원도면", why:"평면 바탕(구조·기둥·창호·계단) — 받은 캐드·PDF는 아래 📎로 바로 첨부", f:[["아직 못 받았으면: 받을 곳(건축주·관리사무소 등)","text"],["메모","area"]] },
-  { n:6, t:"디자인 방향", why:"입면·마감·투시", f:[["컨셉 한 줄(예: 따뜻한 우드톤)","text"],["참고 매장·사진 메모","area"]] },
-  { n:7, t:"마감재", why:"마감재 일람표·바닥 패턴도·입면 — 공무부장 무드보드가 나온 뒤 확정. 지금은 아는 것만 '가정'으로", f:[["무드보드 상태","choice",["아직 없음","작성 중","완료(확정 가능)"]],["바닥","text"],["벽","text"],["천장","text"],["품번·색·적용 구역 메모","area"]] },
-  { n:8, t:"가구·카운터", why:"평면·부분 입면·상세 — 카운터 길이는 평면에서 잡음. 참고 사진은 아래 📷·🖼️·📎로", f:[["카운터 높이","choice",["공통 높이","따로 정함"]],["따로 정할 때 높이(mm)","number"],["좌석 수·테이블 종류","text"],["제작 가구 메모","area"]] },
-  { n:9, t:"주방기기(요식업)", why:"주방 평면·설비·전기 — 1차: 평면도에 기기 위치 간략 표시해 📎로 첨부 → 2차: 공무부장이 주방기기 리스트(엑셀) 작성 → 그 뒤 스펙시트", f:[["1차 평면도 간략 표시","choice",["표시해서 첨부함","아직"]],["2차 공무부장 기기 리스트(엑셀)","choice",["아직","작성 중","완료"]],["아는 기기만(한 줄에 하나, 모델은 몰라도 됨)","area"],["업체 연락처는 적지 마세요 — 업체 이름만","text"]] },
-  { n:10, t:"조명", rows:"LT", why:"조명기구 목록·천장도 — 1차: 기구마다 대략 스펙+사진(LT 01~). 배치는 프리스케치를 📎로 첨부", f:[["배치 방향(예: 간접 위주)","text"],["색온도(예: 3000K)","text"],["스위치 구분 메모","area"]] },
-  { n:11, t:"전기", why:"전기·전열도 — 콘센트·스위치·분전반 위치는 프리스케치로 그려 📷·📎로 첨부", f:[["분전반 위치","choice",["프리스케치에 표시함","아직 모름"]],["계약 용량(kW)","text"],["콘센트·스위치 높이·위치 메모","area"]] },
-  { n:12, t:"설비", why:"설비도·천장도 — 급배수·배기 위치는 프리스케치로 그려 📷·📎로 첨부", f:[["급배수 위치","choice",["프리스케치에 표시함","아직 모름"]],["가스","text"],["배기·덕트 경로·높이","area"]] },
-  { n:13, t:"소방", why:"천장도·소방 도면", f:[["감지기·스프링클러 기존 위치","area"],["비상등·피난 표지","text"]] },
-  { n:14, t:"간판·외부", why:"사인도·외부 입면", f:[["간판·메뉴판 범위","text"],["외부 파사드 포함 여부","text"]] },
-  { n:15, t:"그릴 범위", must:true, why:"도면 목록 전체. 어떤 시트까지·먼저 볼 묶음·축척", f:[["그릴 시트(예: 평면·천장·입면만)","area"],["먼저 볼 것","text"],["축척","text"]] },
-  { n:16, t:"공사 범위", why:"철거도·평면", f:[["공실 / 리모델링(철거 범위)","text"],["기존 것 재사용","area"]] },
+// 현장정보 앱 — 김이사. v11(12-03, D-096): 첫 화면 '던지기'(현장명·업종·평수+사진·파일·음성).
+// v12(12-03 대표 지시): '자세히 적기'를 한국동양 원스탑 설계 실측 체크리스트(대표 8항목 + 김이사 첨삭 9~13)로 교체.
+//   모든 항목: 📷 찍기·🖼️ 앨범(폰에 저장된 사진)·📎 파일. 체크 항목은 ✅. 단위 mm·kW·A·kcal/h·원 등. ✏️ 사진·빈 종이 위 손 표시. 주소검색(다음 우편번호).
+//   사진·파일은 원본에 가깝게 휴대폰 IndexedDB에 보관(사진은 긴 변 1600으로 줄임). 적은 글은 localStorage.
+const MITEMS = [
+  { n:1, t:"현장 주소", must:true, why:"표지·도각 주소칸 — 🔍 주소검색(인터넷 될 때) 또는 직접 입력", f:[["주소","addr"],["상세주소(층·호수)","text"],["건물명","text"]], ph:["건물 전경"] },
+  { n:2, t:"실측 현장 사진", must:true, why:"실장이 현장을 못 가므로 사진이 눈입니다 — 칸마다 나눠 올려 주세요", f:[["메모","area"]], ph:["건물 외부","건물 내부","출입구·셔터","간판 자리","기존 천장·바닥"] },
+  { n:3, t:"층고 높이", must:true, why:"천장도·단면·덕트 높이", f:[["바닥 → 슬라브 밑","num","mm"],["바닥 → 보(하리) 밑","num","mm"],["기존 천장 높이(있을 때)","num","mm"],["잰 위치 메모","text"]], ph:["잰 위치"] },
+  { n:4, t:"전기 용량", why:"증설 필요 판단(요식업 필수)", f:[["계약 전력","num","kW"],["전기 방식","one",["단상","삼상","모름"]],["메인 차단기","num","A"]], ph:["배전판","전기실","계량기"] },
+  { n:5, t:"상수도·하수도 위치", why:"주방·화장실 배치·설비도 — 프리 스케치 실측 도면 위에 ✏️로 위치 표시", sk:true, f:[["있는 것","multi",["급수","오수 배관","바닥 배수구(트렌치)","그리스트랩"]],["배관 굵기","num","mm"],["위치 메모","text"]], ph:["프리 스케치(표시)","급수 위치","배수 위치"] },
+  { n:6, t:"건물 소방 도면", why:"천장도·소방 — 소방 도면·건축물대장·건축 원도면은 📎 파일로", f:[["있는 것","multi",["스프링클러","감지기","비상등·유도등"]],["소방 완비증명(다중이용업소)","one",["필요","불필요","모름"]]], ph:["기존 소방 설비"] },
+  { n:7, t:"가스 (LNG / LPG)", why:"주방기기·가스 배관 — 등급은 계량기 판에 적힌 G 숫자", f:[["가스 종류","one",["LNG","LPG","없음"]],["가스계량기 등급","one",["G1.6","G2.5","G4","G6","G10","G16","G25","모름"]],["기기 사용량 합계","num","kcal/h"],["배관 들어오는 위치","text"]], ph:["가스계량기","배관 인입"] },
+  { n:8, t:"덕트 배기 토출 / 급기 인입", why:"주방 배기·환기 — 실측 도면에 ✏️로 표기", sk:true, f:[["배기 토출 위치","text"],["급기 인입 위치","text"],["덕트 크기","num","mm"],["확인","multi",["외벽 타공 가능","옥상 토출 의무(건물 규정)"]]], ph:["실측 도면 표기","배기 토출","급기 인입"] },
+  { n:9, t:"냉난방", why:"실외기·냉매 배관 경로", f:[["기존 에어컨","one",["있음","없음"]],["기존 용량(알면)","num","kW"],["실외기 둘 자리","text"]], ph:["실외기 자리","기존 에어컨"] },
+  { n:10, t:"화장실", why:"평면 배치·설비", f:[["화장실","one",["매장 안","건물 공용","없음"]],["메모","text"]], ph:["화장실"] },
+  { n:11, t:"건물 관리 규정", why:"공정·자재 반입 계획 — 관리 규정 문서는 📎로 (연락처 말고 관리사무소 이름만)", f:[["공사 가능 시간","text"],["자재 반입 경로","text"],["엘리베이터 사용","one",["가능","불가","확인 필요"]]], ph:["반입 경로"] },
+  { n:12, t:"기존 시설", why:"철거도·공사 범위", f:[["처리","one",["전부 철거","그대로 사용","일부 사용"]],["그대로 쓸 것(EA 등)","area"]], ph:["기존 시설"] },
+  { n:13, t:"예산·오픈일", why:"공사비·공정 — 대표 확인용", f:[["공사 예산","num","원"],["오픈 희망일","date"]], ph:[] },
 ];
 const KEY = "현장정보_v1";
-// ── 도면 파일 첨부(12-03 대표 지시): 메일로 받은 건축 캐드·PDF, 손으로 그린 실측도 원본 사진. 큰 파일이라 휴대폰 IndexedDB에 원본 그대로 보관.
-const FILE_ITEMS=[2,3,5,8,9,10,11,12];
-const rowId=(it,i)=>`${it.rows} ${String(i+1).padStart(2,"0")}`;
+const Q_NAME="1|현장명", Q_KIND="1|업종(카페·식당·사무실 등)", Q_AREA="1|면적(평 또는 ㎡)", Q_MEMO="0|한 줄 메모";
+const KINDS=["카페","식당","주점","사무실","매장","기타"];
+const mk=n=>"실측"+String(n).padStart(2,"0");           // 실측 항목 열쇠: 실측01 …
+let rec=null, recChunks=[], urls=[];
+
+let db = JSON.parse(localStorage.getItem(KEY) || '{"cur":null,"sites":{}}');
+const $ = s => document.querySelector(s);
+function el(tag,cls,txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2600); }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){ toast("휴대폰 저장 공간 부족"); } }
+function site(){ return db.sites[db.cur]; }
+function siteName(s){ return (s.v[Q_NAME]||"이름 없는 현장") + " · " + s.made.slice(5,10); }
+function newSite(name){ const id="s"+Date.now(); db.sites[id]={ id, made:new Date().toISOString(), v:{}, st:{}, ph:{} }; if(name) db.sites[id].v[Q_NAME]=name; db.cur=id; save(); render(); }
+function hhmm(){ const d=new Date(); return String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0"); }
+function sz(b){ return b>=1048576?(b/1048576).toFixed(1)+"MB":Math.max(1,Math.round(b/1024))+"KB"; }
+
+// ── 휴대폰 안 파일 보관(IndexedDB). n: 0=던지기, "실측05|급수 위치"=실측 칸, 숫자=v10 이전 항목
 let _idb; function fdb(){ return _idb||(_idb=new Promise((ok,no)=>{ const r=indexedDB.open("현장정보_파일",1); r.onupgradeneeded=()=>r.result.createObjectStore("f",{keyPath:"id"}); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); })); }
 async function fPut(rec){ const d=await fdb(); return new Promise((ok,no)=>{ const t=d.transaction("f","readwrite"); t.objectStore("f").put(rec); t.oncomplete=ok; t.onerror=()=>no(t.error); }); }
 async function fDel(id){ const d=await fdb(); return new Promise((ok,no)=>{ const t=d.transaction("f","readwrite"); t.objectStore("f").delete(id); t.oncomplete=ok; t.onerror=()=>no(t.error); }); }
 async function fList(cur,n){ const d=await fdb(); return new Promise(ok=>{ const out=[]; d.transaction("f").objectStore("f").openCursor().onsuccess=e=>{ const c=e.target.result; if(c){ const v=c.value; if(v.site===cur&&(n==null||v.n===n)) out.push(v); c.continue(); } else ok(out.sort((a,b)=>a.t-b.t)); }; }); }
-function sz(b){ return b>=1048576?(b/1048576).toFixed(1)+"MB":Math.max(1,Math.round(b/1024))+"KB"; }
-async function drawFiles(n,box){ const cur=db.cur; const fs=await fList(cur,n); const s=site(); s.fn=s.fn||{}; s.fn[n]=fs.map(f=>f.name); save(); box.innerHTML="";
-  fs.forEach(f=>{ const row=document.createElement("div"); row.className="frow"; row.textContent=`📄 ${f.name} · ${sz(f.size)} `; const x=document.createElement("button"); x.textContent="삭제"; x.onclick=async()=>{ if(!confirm(f.name+" 삭제할까요?")) return; await fDel(f.id); drawFiles(n,box); }; row.appendChild(x); box.appendChild(row); }); }
-function pickFiles(n,box){ const inp=$("#att"); inp.value=""; inp.onchange=async()=>{ const fs=[...inp.files]; if(!fs.length) return; const cur=db.cur;
-  try{ for(const f of fs){ await fPut({id:cur+"|"+n+"|"+Date.now()+"|"+Math.random().toString(36).slice(2,7), site:cur, n, name:f.name, type:f.type||"application/octet-stream", size:f.size, t:Date.now(), blob:f}); } toast(`파일 ${fs.length}개 첨부됨`); }
-  catch(e){ toast("휴대폰 저장 공간이 부족해 첨부하지 못했습니다"); } drawFiles(n,box); };
-  inp.click(); }
+function storeFiles(fs,n,kind){ const cur=db.cur; return Promise.all(fs.map(f=>fPut({id:cur+"|"+n+"|"+Date.now()+"|"+Math.random().toString(36).slice(2,7), site:cur, n, kind, name:f.name, type:f.type||"application/octet-stream", size:f.size, t:Date.now(), blob:f}))); }
+// 사진은 긴 변 1600px JPEG로 줄여 보관(못 열면 원본 그대로)
+function shrink(f){ return new Promise(ok=>{ const u=URL.createObjectURL(f), img=new Image();
+  img.onload=()=>{ const M=1600, k=Math.min(1,M/Math.max(img.width,img.height)); const cv=document.createElement("canvas"); cv.width=Math.round(img.width*k); cv.height=Math.round(img.height*k);
+    cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height); URL.revokeObjectURL(u); cv.toBlob(b=>ok(b?new File([b],f.name.replace(/\.\w+$/,"")+".jpg",{type:"image/jpeg"}):f),"image/jpeg",0.82); };
+  img.onerror=()=>{ URL.revokeObjectURL(u); ok(f); }; img.src=u; }); }
+function pick(sel,onFiles){ const inp=$(sel); inp.value=""; inp.onchange=()=>{ const fs=[...inp.files]; if(fs.length) onFiles(fs); }; inp.click(); }
+async function putPhotos(fs,n){ try{ const sm=await Promise.all(fs.map(shrink)); await storeFiles(sm,n,"사진"); toast(`사진 ${fs.length}장 담음`); }catch(e){ toast("휴대폰 저장 공간이 부족해 담지 못했습니다"); } }
 
-let db = JSON.parse(localStorage.getItem(KEY) || '{"cur":null,"sites":{}}');
-const $ = s => document.querySelector(s);
-function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){ toast("휴대폰 저장 공간 부족 — 사진을 줄여 주세요"); } }
-function newSite(name){
-  const id = "s" + Date.now();
-  db.sites[id] = { id, made:new Date().toISOString(), v:{}, st:{}, ph:{} };
-  if (name) db.sites[id].v["1|현장명"] = name;
-  db.cur = id; save(); render();
+// ── 던지기 카드(v11)
+async function toggleVoice(btn){
+  if(rec){ rec.stop(); return; }
+  if(!navigator.mediaDevices||!window.MediaRecorder){ toast("이 휴대폰 브라우저는 녹음을 지원하지 않습니다 — 음성 메모 앱으로 녹음 후 📎 파일로 담아 주세요"); return; }
+  try{ const st=await navigator.mediaDevices.getUserMedia({audio:true}); recChunks=[]; rec=new MediaRecorder(st);
+    rec.ondataavailable=e=>{ if(e.data.size) recChunks.push(e.data); };
+    rec.onstop=async()=>{ st.getTracks().forEach(t=>t.stop()); const type=rec.mimeType||"audio/webm", ext=type.includes("mp4")?"m4a":type.includes("ogg")?"ogg":"webm";
+      try{ await storeFiles([new File(recChunks,`음성메모_${hhmm()}.${ext}`,{type})],0,"음성"); toast("음성 메모 담음"); }catch(e){ toast("저장 공간 부족 — 음성을 담지 못했습니다"); }
+      rec=null; btn.classList.remove("rec"); btn.textContent="🎤 음성 메모"; drawTally(); };
+    rec.start(); btn.classList.add("rec"); btn.textContent="⏹ 녹음 끝내기"; toast("녹음 중 — 현장 설명을 말로 하세요");
+  }catch(e){ toast("마이크를 쓸 수 없습니다(권한을 허용해 주세요)"); }
 }
-function site(){ return db.sites[db.cur]; }
-function siteName(s){ return (s.v["1|현장명"]||"이름 없는 현장") + " · " + s.made.slice(5,10); }
+async function drawTally(){ const box=$("#tally"); if(!box) return; let fs=[]; try{ fs=await fList(db.cur,0); }catch(e){}
+  const c=k=>fs.filter(f=>f.kind===k).length; box.textContent=`담은 것: 사진 ${c("사진")} · 파일 ${c("파일")} · 음성 ${c("음성")}`;
+  const lst=$("#throwFiles"); if(!lst) return; lst.textContent="";
+  fs.forEach(f=>{ const row=el("div","frow",`${f.kind==="사진"?"📷":f.kind==="음성"?"🎤":"📄"} ${f.name} · ${sz(f.size)} `); const x=el("button",null,"삭제");
+    x.onclick=async()=>{ if(!confirm(f.name+" 지울까요?")) return; await fDel(f.id); drawTally(); }; row.appendChild(x); lst.appendChild(row); }); }
+function throwCard(s){
+  const c=el("section","card throw"); c.appendChild(el("h2",null,"현장 던지기"));
+  c.appendChild(el("p","why","세 칸과 사진·파일·음성만 넣고 보내도 됩니다. 아래 '실측 체크리스트'는 아는 것만."));
+  const field=(lab,key,ph,mode)=>{ c.appendChild(el("label",null,lab)); const i=el("input"); i.type="text"; i.placeholder=ph; if(mode) i.inputMode=mode; i.value=s.v[key]||"";
+    i.oninput=()=>{ s.v[key]=i.value; if(key===Q_NAME) $("#siteSel").selectedOptions[0].textContent=siteName(s); save(); prog(); }; c.appendChild(i); };
+  field("현장명",Q_NAME,"예: 본구이 2호점");
+  c.appendChild(el("label",null,"업종")); const ch=el("div","chips");
+  KINDS.forEach(k=>{ const b=el("button",null,k); if(s.v[Q_KIND]===k) b.classList.add("on");
+    b.onclick=()=>{ s.v[Q_KIND]=s.v[Q_KIND]===k?"":k; ch.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y.textContent===s.v[Q_KIND])); save(); prog(); }; ch.appendChild(b); });
+  c.appendChild(ch);
+  field("면적 (py 또는 m²)",Q_AREA,"예: 35py / 115m²");
+  const g=el("div","grab");
+  const b1=el("button",null,"📷 사진 찍기"); b1.onclick=()=>pick("#cam",async fs=>{ await putPhotos(fs,0); drawTally(); });
+  const b2=el("button",null,"🖼️ 앨범"); b2.onclick=()=>pick("#gal",async fs=>{ await putPhotos(fs,0); drawTally(); });
+  const b3=el("button",null,"📎 도면·파일"); b3.onclick=()=>pick("#att",async fs=>{ try{ await storeFiles(fs,0,"파일"); toast(`파일 ${fs.length}개 담음`); }catch(e){ toast("저장 공간 부족"); } drawTally(); });
+  const b4=el("button",null,"🎤 음성 메모"); b4.onclick=()=>toggleVoice(b4);
+  [b1,b2,b3,b4].forEach(b=>g.appendChild(b)); c.appendChild(g);
+  c.appendChild(el("label",null,"한 줄 메모(선택)")); const m=el("textarea"); m.placeholder="예: 기존 주방 살림, 천장 노출 원함"; m.value=s.v[Q_MEMO]||""; m.oninput=()=>{ s.v[Q_MEMO]=m.value; save(); }; c.appendChild(m);
+  const t=el("div","tally"); t.id="tally"; c.appendChild(t); const fl=el("div"); fl.id="throwFiles"; c.appendChild(fl);
+  c.appendChild(el("div","team","보내면 → 김이사가 빈 칸을 회사 기본값으로 '가정' 작성 → 대표님께 확인 목록(맞음/고침만)을 드립니다."));
+  return c;
+}
+
+// ── 실측 체크리스트(v12)
+function vkey(it,lab){ return mk(it.n)+"|"+lab; }
+function fieldEl(s,it,[lab,typ,opt]){
+  const k=vkey(it,lab), w=el("div"); w.appendChild(el("label",null,typ==="num"&&opt?`${lab} (${opt})`:lab));
+  const mark=()=>{ if(!s.st[mk(it.n)]){ s.st[mk(it.n)]="확정"; } };
+  if(typ==="one"||typ==="multi"){ const g=el("div","chips"); const cur=()=>typ==="multi"?(s.v[k]||"").split(" · ").filter(Boolean):[s.v[k]||""];
+    opt.forEach(x=>{ const b=el("button"); const paint=()=>{ const on=cur().includes(x); b.classList.toggle("on",on); b.textContent=(on?"✅ ":"")+x; }; paint();
+      b.onclick=()=>{ if(typ==="one") s.v[k]=s.v[k]===x?"":x; else { const a=cur(); s.v[k]=(a.includes(x)?a.filter(y=>y!==x):[...a,x]).join(" · "); }
+        mark(); save(); g.querySelectorAll("button").forEach(y=>y._p&&y._p()); }; b._p=paint; g.appendChild(b); }); w.appendChild(g); return w; }
+  let inp;
+  if(typ==="area"){ inp=el("textarea"); }
+  else { inp=el("input"); inp.type=typ==="date"?"date":"text"; if(typ==="num") inp.inputMode="decimal"; }
+  inp.value=s.v[k]||""; inp.oninput=()=>{ s.v[k]=inp.value; if(inp.value) mark(); save(); };
+  if(typ==="num"&&opt){ const u=el("div","unit"); u.appendChild(inp); u.appendChild(el("span",null,opt)); w.appendChild(u); } else w.appendChild(inp);
+  if(typ==="addr"){ inp.placeholder="🔍 버튼으로 찾거나 직접 입력"; const b=el("button","add key","🔍 주소검색"); b.onclick=()=>findAddr(a=>{ inp.value=a.addr; s.v[k]=a.addr; if(a.bld&&!s.v[vkey(it,"건물명")]) s.v[vkey(it,"건물명")]=a.bld; mark(); save(); render(); }); w.appendChild(b); }
+  return w;
+}
+async function drawSlot(box,n,canMark){
+  let fs=[]; try{ fs=await fList(db.cur,n); }catch(e){} box.textContent="";
+  const ph=el("div","photos"), files=el("div");
+  fs.forEach(f=>{ if(f.type.startsWith("image/")){ const u=URL.createObjectURL(f.blob); urls.push(u); const x=el("span","x"); const im=el("img"); im.src=u; im.alt=f.name; x.appendChild(im);
+      if(f.kind==="표시") x.appendChild(el("i",null,"✏️표시")); const d=el("b",null,"×"); x.appendChild(d);
+      d.onclick=async ev=>{ ev.stopPropagation(); if(!confirm("이 사진을 지울까요?")) return; await fDel(f.id); drawSlot(box,n,canMark); };
+      if(canMark) im.onclick=()=>sketch(n,f.blob,()=>drawSlot(box,n,canMark)); ph.appendChild(x); }
+    else { const r=el("div","frow",`📄 ${f.name} · ${sz(f.size)} `); const d=el("button",null,"삭제"); d.onclick=async()=>{ if(!confirm(f.name+" 지울까요?")) return; await fDel(f.id); drawSlot(box,n,canMark); }; r.appendChild(d); files.appendChild(r); } });
+  box.appendChild(ph); box.appendChild(files);
+  if(canMark && fs.some(f=>f.type.startsWith("image/"))) box.appendChild(el("div","why","사진을 누르면 그 위에 손가락으로 표시할 수 있습니다(✏️)."));
+}
+function slotEl(it,label){
+  const n=mk(it.n)+"|"+label, w=el("div","slot"); w.appendChild(el("b","t",label)); const box=el("div");
+  const redraw=()=>drawSlot(box,n,true);
+  const a=el("button","add","📷 찍기"); a.onclick=()=>pick("#cam",async fs=>{ await putPhotos(fs,n); redraw(); });
+  const b=el("button","add","🖼️ 앨범"); b.onclick=()=>pick("#gal",async fs=>{ await putPhotos(fs,n); redraw(); });
+  const c=el("button","add","📎 파일"); c.onclick=()=>pick("#att",async fs=>{ try{ await storeFiles(fs,n,"파일"); toast(`파일 ${fs.length}개 담음`); }catch(e){ toast("저장 공간 부족"); } redraw(); });
+  const d=el("button","add","✏️ 빈 종이에 그리기"); d.onclick=()=>sketch(n,null,redraw);
+  [a,b,c,d].forEach(x=>w.appendChild(x)); w.appendChild(box); redraw(); return w;
+}
+function itemCard(s,it){
+  const c=el("section","card"); const h=el("h2"); h.appendChild(el("span","num",String(it.n))); h.appendChild(document.createTextNode(it.t));
+  if(it.must) h.appendChild(el("span","must","꼭")); if(s.st[mk(it.n)]==="확정") h.appendChild(el("span","donemark","✅ 확인"));
+  c.appendChild(h); c.appendChild(el("p","why",it.why));
+  it.f.forEach(f=>c.appendChild(fieldEl(s,it,f)));
+  [...it.ph,"기타 사진·파일"].forEach(lb=>c.appendChild(slotEl(it,lb)));
+  const st=el("div","state");
+  [["확정","✅ 확정"],["가정","가정(대략)"],["모름","모름·나중에"]].forEach(([x,lab])=>{ const b=el("button",null,lab); b.dataset.s=x; if(s.st[mk(it.n)]===x) b.classList.add("on");
+    b.onclick=()=>{ s.st[mk(it.n)]=s.st[mk(it.n)]===x?"":x; save(); render(); }; st.appendChild(b); });
+  c.appendChild(st); return c;
+}
+
+// ── ✏️ 손 표시(사진 위 또는 빈 모눈 종이). 저장하면 같은 칸에 '표시본'으로 새로 담김(원본 사진은 그대로)
+function sketch(n,blob,done){
+  const ov=el("div","ov"), bar=el("div","ovbar"), wrap=el("div","ovwrap"), cv=el("canvas"); wrap.appendChild(cv); ov.appendChild(bar); ov.appendChild(wrap);
+  const ctx=cv.getContext("2d"); let bg=null, strokes=[], cur=null, color="#e11d48", mode="pen";
+  const W=()=>Math.max(cv.width,cv.height)/400;  // 선 굵기 기준
+  function paint(){ ctx.fillStyle="#fff"; ctx.fillRect(0,0,cv.width,cv.height);
+    if(bg) ctx.drawImage(bg,0,0,cv.width,cv.height); else { ctx.strokeStyle="#dbeafe"; ctx.lineWidth=1; for(let x=0;x<cv.width;x+=40){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,cv.height); ctx.stroke(); } for(let y=0;y<cv.height;y+=40){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(cv.width,y); ctx.stroke(); } }
+    strokes.forEach(s=>{ ctx.strokeStyle=ctx.fillStyle=s.c; if(s.t){ ctx.font=`bold ${Math.round(W()*9)}px sans-serif`; ctx.lineWidth=W()*2.2; ctx.strokeStyle="#fff"; ctx.strokeText(s.t,s.x,s.y); ctx.fillText(s.t,s.x,s.y); return; }
+      ctx.lineWidth=W()*1.6; ctx.lineCap=ctx.lineJoin="round"; ctx.beginPath(); s.p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.stroke(); }); }
+  const pos=e=>{ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]; };
+  cv.onpointerdown=e=>{ e.preventDefault(); const [x,y]=pos(e);
+    if(mode==="text"){ const t=prompt("넣을 글자(예: 급수, 배수, 배기)"); if(t){ strokes.push({c:color,t,x,y}); paint(); } return; }
+    cur={c:color,p:[[x,y]]}; strokes.push(cur); cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove=e=>{ if(!cur) return; cur.p.push(pos(e)); paint(); };
+  cv.onpointerup=cv.onpointercancel=()=>{ cur=null; };
+  const btn=(t,f,cls)=>{ const b=el("button",cls||null,t); b.onclick=()=>f(b); bar.appendChild(b); return b; };
+  const sw=[]; const setC=(b,c)=>{ color=c; sw.forEach(x=>x.classList.toggle("on",x===b)); };
+  sw.push(btn("🔴 빨강",b=>setC(b,"#e11d48"),"on")); sw.push(btn("🔵 파랑",b=>setC(b,"#2563eb"))); sw.push(btn("⚫ 검정",b=>setC(b,"#111827")));
+  const pen=btn("✏️ 선",b=>{ mode="pen"; b.classList.add("on"); tx.classList.remove("on"); },"on"); const tx=btn("🔤 글자",b=>{ mode="text"; b.classList.add("on"); pen.classList.remove("on"); toast("표시할 곳을 누르면 글자를 넣습니다"); });
+  btn("↶ 되돌리기",()=>{ strokes.pop(); paint(); });
+  btn("닫기",()=>{ if(strokes.length&&!confirm("표시한 것을 저장하지 않고 닫을까요?")) return; ov.remove(); });
+  btn("저장",()=>{ cv.toBlob(async b=>{ try{ await storeFiles([new File([b],`표시_${hhmm()}.jpg`,{type:"image/jpeg"})],n,"표시"); toast("표시본 저장됨"); }catch(e){ toast("저장 공간 부족"); } ov.remove(); done&&done(); },"image/jpeg",0.85); },"main");
+  if(blob){ const u=URL.createObjectURL(blob), im=new Image(); im.onload=()=>{ const k=Math.min(1,1600/Math.max(im.width,im.height)); cv.width=Math.round(im.width*k); cv.height=Math.round(im.height*k); bg=im; paint(); }; im.src=u; }
+  else { cv.width=1200; cv.height=1600; paint(); }
+  document.body.appendChild(ov);
+}
+
+// ── 🔍 주소검색: 다음(카카오) 우편번호 서비스(무료·키 없음). 인터넷 될 때만, 안 되면 직접 입력
+function findAddr(ok){
+  if(!navigator.onLine){ toast("인터넷이 안 됩니다 — 주소를 직접 적어 주세요"); return; }
+  const ov=el("div","ov"), bar=el("div","ovbar"), box=el("div","ovwhite"); ov.appendChild(bar); ov.appendChild(box);
+  const x=el("button",null,"닫기"); x.onclick=()=>ov.remove(); bar.appendChild(x); bar.appendChild(el("span",null,"")).style.color="#fff"; document.body.appendChild(ov);
+  const go=()=>new daum.Postcode({ width:"100%", height:"100%",
+    oncomplete:d=>{ const addr=(d.roadAddress||d.jibunAddress||d.address)+(d.zonecode?` (${d.zonecode})`:""); ov.remove(); ok({addr,bld:d.buildingName||""}); } }).embed(box);
+  if(window.daum&&daum.Postcode) return go();
+  const sc=document.createElement("script"); sc.src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"; sc.onload=go; sc.onerror=()=>{ ov.remove(); toast("주소검색을 불러오지 못했습니다 — 직접 적어 주세요"); }; document.head.appendChild(sc);
+}
 
 function render(){
   if (!db.cur || !db.sites[db.cur]) { const ids=Object.keys(db.sites); if (ids.length) db.cur=ids[ids.length-1]; else return newSite(""); }
-  const sel=$("#siteSel"); sel.innerHTML="";
-  Object.values(db.sites).forEach(s=>{ const o=document.createElement("option"); o.value=s.id; o.textContent=siteName(s); if(s.id===db.cur)o.selected=true; sel.appendChild(o); });
+  urls.forEach(u=>URL.revokeObjectURL(u)); urls=[];
+  const y=scrollY, sel=$("#siteSel"); sel.innerHTML="";
+  Object.values(db.sites).forEach(s=>{ const o=el("option",null,siteName(s)); o.value=s.id; if(s.id===db.cur)o.selected=true; sel.appendChild(o); });
   const s=site(), app=$("#app"); app.innerHTML="";
-  ITEMS.forEach(it=>{
-    const c=document.createElement("section"); c.className="card";
-    c.innerHTML=`<h2><span class="num">${it.n}</span>${it.t}${it.must?' <span class="must">시작 전 꼭</span>':''}</h2><p class="why">${it.why}</p>`;
-    it.f.forEach(([lab,typ,opts])=>{
-      const k=it.n+"|"+lab, l=document.createElement("label"); l.textContent=lab; c.appendChild(l);
-      if(typ==="choice"){ const g=document.createElement("div"); g.className="state"; opts.forEach(x=>{ const b=document.createElement("button"); b.textContent=x; if(s.v[k]===x) b.classList.add("on");
-        b.onclick=()=>{ s.v[k]=s.v[k]===x?"":x; g.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y.textContent===s.v[k])); save(); }; g.appendChild(b); }); c.appendChild(g); return; }
-      const el=document.createElement(typ==="area"?"textarea":"input"); if(typ!=="area") el.type=typ==="number"?"number":typ==="date"?"date":"text";
-      if(typ==="number") el.inputMode="numeric";
-      el.value=s.v[k]||""; el.oninput=()=>{ s.v[k]=el.value; if(!s.st[it.n] && el.value) { s.st[it.n]="확정"; c.querySelector(`[data-s=확정]`).classList.add("on"); } save(); prog(); if(k==="1|현장명") $("#siteSel").selectedOptions[0].textContent=siteName(s); };
-      c.appendChild(el);
-    });
-    const st=document.createElement("div"); st.className="state";
-    ["확정","가정","모름"].forEach(x=>{ const b=document.createElement("button"); b.dataset.s=x; b.textContent=x==="확정"?"확정":x==="가정"?"가정(대략)":"모름·나중에"; if(s.st[it.n]===x)b.classList.add("on");
-      b.onclick=()=>{ s.st[it.n]=s.st[it.n]===x?"":x; st.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y.dataset.s===s.st[it.n])); save(); prog(); }; st.appendChild(b); });
-    c.appendChild(st);
-    const ph=document.createElement("div"); ph.className="photos"; c.appendChild(ph);
-    const add=document.createElement("span"); add.className="add"; add.textContent="📷 사진 찍기"; add.onclick=()=>pickPhoto(it.n,ph,"#cam"); c.appendChild(add);
-    const gal=document.createElement("span"); gal.className="add"; gal.style.marginLeft="8px"; gal.textContent="🖼️ 앨범에서 고르기"; gal.onclick=()=>pickPhoto(it.n,ph,"#gal"); c.appendChild(gal);
-    drawPhotos(it.n,ph);
-    if (it.rows) { s.rows=s.rows||{}; const list=s.rows[it.n]=s.rows[it.n]||[{}]; const rb=document.createElement("div"); c.appendChild(rb);
-      const drawRows=()=>{ rb.innerHTML=""; list.forEach((r,i)=>{ const id=rowId(it,i), key=it.n+"-"+id; const w=document.createElement("div"); w.className="lrow";
-        const l=document.createElement("label"); l.textContent=id; w.appendChild(l);
-        const t=document.createElement("input"); t.type="text"; t.placeholder="대략 스펙(예: 매입 다운라이트 3인치 3000K)"; t.value=r.spec||""; t.oninput=()=>{ r.spec=t.value; save(); }; w.appendChild(t);
-        const pb=document.createElement("div"); pb.className="photos"; w.appendChild(pb);
-        const a1=document.createElement("span"); a1.className="add"; a1.textContent="📷 찍기"; a1.onclick=()=>pickPhoto(key,pb,"#cam"); w.appendChild(a1);
-        const a2=document.createElement("span"); a2.className="add"; a2.style.marginLeft="8px"; a2.textContent="🖼️ 앨범"; a2.onclick=()=>pickPhoto(key,pb,"#gal"); w.appendChild(a2);
-        drawPhotos(key,pb); rb.appendChild(w); });
-        const more=document.createElement("span"); more.className="add"; more.textContent=`＋ ${rowId(it,list.length)} 추가`; more.onclick=()=>{ list.push({}); save(); drawRows(); }; rb.appendChild(more); };
-      drawRows(); }
-    if (FILE_ITEMS.includes(it.n)) { const fb=document.createElement("div"); c.appendChild(fb);
-      const at=document.createElement("span"); at.className="add"; at.textContent="📎 도면 파일 첨부(캐드·PDF·손그림 원본)"; at.onclick=()=>pickFiles(it.n,fb); c.appendChild(at); drawFiles(it.n,fb); }
-    app.appendChild(c);
-  });
-  prog();
+  app.appendChild(throwCard(s)); drawTally();
+  const nDone=MITEMS.filter(it=>s.st[mk(it.n)]==="확정").length;
+  const more=el("button","more",s.detail?`실측 체크리스트 접기 ▲ (✅ ${nDone}/${MITEMS.length})`:`실측 체크리스트 ▼ — 13항목, ✅ ${nDone}/${MITEMS.length}`);
+  more.onclick=()=>{ s.detail=!s.detail; save(); render(); }; app.appendChild(more);
+  if(s.detail) MITEMS.forEach(it=>app.appendChild(itemCard(s,it)));
+  prog(); scrollTo(0,y);
 }
-function drawPhotos(n,box){
-  const s=site(); box.innerHTML=""; (s.ph[n]||[]).forEach((d,i)=>{ const w=document.createElement("span"); w.className="x"; w.innerHTML=`<img src="${d}"><b>×</b>`;
-    w.querySelector("b").onclick=()=>{ if(confirm("이 사진을 지울까요?")){ s.ph[n].splice(i,1); save(); drawPhotos(n,box);} }; box.appendChild(w); });
-}
-function pickPhoto(n,box,src){
-  const inp=$(src||"#cam"); inp.value=""; inp.onchange=()=>{ const fs=[...inp.files]; if(!fs.length) return; let left=fs.length;
-    fs.forEach(f=>{ const img=new Image(), r=new FileReader();
-      r.onload=()=>{ img.onload=()=>{ const M=1280, k=Math.min(1,M/Math.max(img.width,img.height)); const cv=document.createElement("canvas"); cv.width=img.width*k; cv.height=img.height*k;
-        cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height); const s=site(); (s.ph[n]=s.ph[n]||[]).push(cv.toDataURL("image/jpeg",0.7));
-        if(--left===0){ try{ save(); }catch(e){ toast("휴대폰 저장 공간이 부족해 사진을 다 못 넣었습니다"); } drawPhotos(n,box); toast(`사진 ${fs.length}장 저장됨`); } };
-        img.onerror=()=>{ if(--left===0){ save(); drawPhotos(n,box); } toast("열 수 없는 사진 형식이 있습니다"); }; img.src=r.result; };
-      r.readAsDataURL(f); }); };
-  inp.click();
-}
-function prog(){ const s=site(); const done=ITEMS.filter(it=>s.st[it.n]).length; $("#prog").style.width=(done/ITEMS.length*100)+"%"; }
-function asText(){
-  const s=site(); let o=`[현장 정보] ${s.v["1|현장명"]||"이름 없음"} · 작성 ${new Date().toLocaleString("ko-KR")}\n`;
-  ITEMS.forEach(it=>{ o+=`\n${it.n}. ${it.t} — ${s.st[it.n]||"안 적음"}\n`; it.f.forEach(([lab])=>{ const v=s.v[it.n+"|"+lab]; if(v) o+=`  · ${lab}: ${v.replace(/\n/g," / ")}\n`; });
-    const p=(s.ph[it.n]||[]).length; if(p) o+=`  · 사진 ${p}장\n`; const fl=(s.fn||{})[it.n]||[]; if(fl.length) o+=`  · 첨부 파일: ${fl.join(", ")}
-`; if(it.rows) ((s.rows||{})[it.n]||[]).forEach((r,k)=>{ const id=rowId(it,k), pc=(s.ph[it.n+"-"+id]||[]).length; if(r.spec||pc) o+=`  · ${id}: ${r.spec||""}${pc?` (사진 ${pc}장)`:""}
-`; }); });
+function prog(){ const s=site(); const done=[Q_NAME,Q_KIND,Q_AREA].filter(k=>(s.v[k]||"").trim()).length; $("#prog").style.width=(done/3*100)+"%"; }
+
+// ── 보내기·글로 복사
+function legacy(s){ const o={}; Object.entries(s.v).forEach(([k,v])=>{ if(v&&/^\d+\|/.test(k)&&![Q_NAME,Q_KIND,Q_AREA].includes(k)) o[k]=v; }); return o; }
+async function asText(){
+  const s=site(); let fs=[]; try{ fs=await fList(db.cur); }catch(e){}
+  let o=`[현장 정보] ${s.v[Q_NAME]||"이름 없음"} · 작성 ${new Date().toLocaleString("ko-KR")}\n`;
+  o+=`\n[던지기] 업종: ${s.v[Q_KIND]||"—"} · 면적: ${s.v[Q_AREA]||"—"}\n`; if(s.v[Q_MEMO]) o+=`  · 메모: ${s.v[Q_MEMO].replace(/\n/g," / ")}\n`;
+  MITEMS.forEach(it=>{ const lines=[]; it.f.forEach(([lab,typ,opt])=>{ const v=s.v[vkey(it,lab)]; if(v) lines.push(`  · ${lab}: ${v.replace(/\n/g," / ")}${typ==="num"&&opt?" "+opt:""}`); });
+    const cnt=fs.filter(f=>typeof f.n==="string"&&f.n.startsWith(mk(it.n)+"|")).length; if(cnt) lines.push(`  · 사진·파일 ${cnt}개`);
+    const st=s.st[mk(it.n)]; if(lines.length||st) o+=`\n${it.n}. ${it.t} — ${st==="확정"?"✅ 확정":st||"적는 중"}\n${lines.join("\n")}\n`; });
+  const lg=legacy(s); if(Object.keys(lg).length){ o+=`\n[예전 판(v10)에서 적은 것]\n`; Object.entries(lg).forEach(([k,v])=>o+=`  · ${k}: ${v.replace(/\n/g," / ")}\n`); }
   return o;
 }
-function payload(){ const s=site(); return { 앱:"현장정보_v1", 보낸시각:new Date().toISOString(), 현장명:s.v["1|현장명"]||"", 항목:ITEMS.map(it=>({번호:it.n,이름:it.t,상태:s.st[it.n]||"",값:Object.fromEntries(it.f.map(([lab])=>[lab,s.v[it.n+"|"+lab]||""])),사진:s.ph[it.n]||[], ...(it.rows?{목록:((s.rows||{})[it.n]||[]).map((r,i)=>({번호:rowId(it,i),스펙:r.spec||"",사진:s.ph[it.n+"-"+rowId(it,i)]||[]}))}:{})})) }; }
+function attName(f){ if(f.n===0) return `던지기_${f.kind||"파일"}_${f.name}`; if(typeof f.n==="string"){ const [a,b]=f.n.split("|"); return `${a}_${(b||"").replace(/[\\/:*?"<>|\s·()]/g,"_")}_${f.name}`; } return `${f.n}번_${f.name}`; }
+async function payload(){ const s=site(); let fs=[]; try{ fs=await fList(db.cur); }catch(e){}
+  return { 앱:"현장정보_v1", 판:"v12 실측체크리스트", 보낸시각:new Date().toISOString(), 현장명:s.v[Q_NAME]||"",
+    던지기:{ 업종:s.v[Q_KIND]||"", 면적:s.v[Q_AREA]||"", 메모:s.v[Q_MEMO]||"", 안내:"빈 칸은 팀이 회사 기본값으로 가정 작성(표준도면/현장정보_회사기본값.md)" },
+    실측:MITEMS.map(it=>({ 번호:it.n, 이름:it.t, 상태:s.st[mk(it.n)]||"",
+      값:Object.fromEntries(it.f.map(([lab,typ,opt])=>[typ==="num"&&opt?`${lab} (${opt})`:lab, s.v[vkey(it,lab)]||""])),
+      칸:Object.fromEntries([...it.ph,"기타 사진·파일"].map(lb=>[lb, fs.filter(f=>f.n===mk(it.n)+"|"+lb).map(attName)])) })),
+    예전판:legacy(s), 예전판사진수:Object.values(s.ph||{}).reduce((a,x)=>a+(x||[]).length,0) }; }
 async function send(){
-  const p=payload(), fn=`현장정보_${(p.현장명||"이름없음").replace(/[\\/:*?"<>|\s]/g,"_")}_${new Date().toISOString().slice(0,10)}.json`;
+  const p=await payload(), fn=`현장정보_${(p.현장명||"이름없음").replace(/[\\/:*?"<>|\s]/g,"_")}_${new Date().toISOString().slice(0,10)}.json`;
   if (location.protocol.startsWith("http")) {
     try { const r=await fetch("저장"+location.search,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)}); const j=await r.json(); if(j.ok){ toast("PC로 보냄 ✔ "+j.file); return; } } catch(e){}
   }
-  let atts=[]; try{ atts=(await fList(db.cur)).map(f=>new File([f.blob],`${f.n}번_${f.name}`,{type:f.type})); }catch(e){}
-  p.첨부파일=atts.map(f=>({이름:f.name,크기:f.size}));
-  const file=new File([JSON.stringify(p)],fn,{type:"application/json"}); const all=[file,...atts];
+  let atts=[]; try{ atts=(await fList(db.cur)).map(f=>new File([f.blob],attName(f),{type:f.type})); }catch(e){}
+  const old=[]; Object.entries(site().ph||{}).forEach(([k,arr])=>(arr||[]).forEach((d,i)=>{ try{ const b=atob(d.split(",")[1]), u=new Uint8Array(b.length); for(let j=0;j<b.length;j++) u[j]=b.charCodeAt(j); old.push(new File([u],`예전판_${k}_${i+1}.jpg`,{type:"image/jpeg"})); }catch(e){} }));
+  atts=atts.concat(old); p.첨부파일=atts.map(f=>({이름:f.name,크기:f.size}));
+  const file=new File([JSON.stringify(p,null,1)],fn,{type:"application/json"}); const all=[file,...atts];
   if (navigator.canShare && navigator.canShare({files:all})) { try { await navigator.share({files:all,title:fn}); return; } catch(e){ if(e.name==="AbortError") return; } }
   for (const f of all){ const a=document.createElement("a"); a.href=URL.createObjectURL(f); a.download=f.name; document.body.appendChild(a); a.click(); a.remove(); await new Promise(r=>setTimeout(r,400)); }
   toast(`파일 ${all.length}개를 '다운로드'에 저장했습니다 — OneDrive '현장정보/받은함'에 올려 주세요`);
 }
 $("#siteSel").onchange=e=>{ db.cur=e.target.value; save(); render(); };
 $("#btnNew").onclick=()=>{ const n=prompt("새 현장 이름"); if(n!==null) newSite(n.trim()); };
-$("#btnCopy").onclick=async()=>{ try{ await navigator.clipboard.writeText(asText()); toast("글로 복사했습니다"); }catch(e){ prompt("아래 글을 길게 눌러 복사하세요", asText()); } };
+$("#btnCopy").onclick=async()=>{ const t=await asText(); try{ await navigator.clipboard.writeText(t); toast("글로 복사했습니다"); }catch(e){ prompt("아래 글을 길게 눌러 복사하세요", t); } };
 $("#btnSend").onclick=send;
 render();
 if ('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js');
